@@ -14,13 +14,13 @@ Observed on this unit:
 - DFS works with `CONFIG_B43_NEXT_DFS=y` (CAC runs before the AP starts on a
   DFS channel).
 
-## Radios are off by default
+## Radios are on by default
 
-Nothing is transmitted until you ask:
+Both APs broadcast after first boot. To make the box silent:
 
 ```sh
-wifi-radio on        # enable + start, persists across reboots
 wifi-radio off       # stop + disable
+wifi-radio on        # re-enable + start
 wifi-radio status    # service state, phys, ESSIDs
 ```
 

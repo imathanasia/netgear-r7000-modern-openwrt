@@ -1,6 +1,6 @@
 {
 	"luci-app-router": {
-		"description": "Router project page (read-only status; AC68U V3 / R7000)",
+		"description": "Router project page (read-only status; Netgear R7000)",
 		"read": {
 			"ubus": {
 				"system": [

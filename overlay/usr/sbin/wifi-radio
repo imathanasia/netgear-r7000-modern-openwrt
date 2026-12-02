@@ -1,5 +1,5 @@
 #!/bin/sh
-# On-demand Wi-Fi (RT-AC68U V3 / R7000): nothing is transmitted unless asked.
+# Wi-Fi control for the R7000: on by default; "off" is an explicit opt-out.
 set -u
 case "${1:-status}" in
 on)

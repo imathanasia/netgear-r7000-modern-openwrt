@@ -1,19 +1,13 @@
 #!/bin/sh /etc/rc.common
-# Wireless bring-up for the b43 AC-PHY boards (RT-AC68U V3, R7000).
+# Wireless bring-up for the Netgear R7000 b43 AC-PHY radios.
 #
-# The b43 AC-PHY driver registers both radios about 15 s after boot.  OpenWrt
+# The b43 AC-PHY driver registers both radios about 15 s after boot. OpenWrt
 # generates /etc/config/wireless when a phy shows up, but the generated AP
-# interfaces are disabled, so the radios stay up and idle: "iw dev" shows
-# nothing and no AP is broadcast until something configures them.  This
-# service does that once, on the first boot.
-#
-# Both supported boards pair a Broadcom 47xx-era SoC with two BCM4360
-# (d11 core rev 42, AC-PHY rev 1, radio 0x2069 rev 4), femctrl 6.
+# interfaces are disabled. This service configures them on first boot:
 #   radio0 = 2.4 GHz 3x3  -> HT20,  channel 1
 #   radio1 = 5 GHz   3x3  -> VHT80, channel 36 (5180 MHz)
 #
-# Settings live in /etc/router-wifi.conf (SSID / KEY / COUNTRY / channels).
-# A placeholder key is shipped - change it before exposing the AP.
+
 
 START=95
 STOP=10
@@ -42,6 +36,8 @@ setup_wifi() {
 	CONF=/etc/router-wifi.conf
 	[ -f "$CONF" ] || return 1
 	. "$CONF"
+	SSID=${SSID:-R7000}
+	KEY=${KEY:-r7000-change-me-now}
 
 	[ -f /etc/config/wireless ] || wifi config
 	[ -f /etc/config/wireless ] || return 1
@@ -91,11 +87,6 @@ setup_wifi() {
 }
 
 start_service() {
-	# Only the two supported b43 AC-PHY boards are configured here.
-	case "$(cat /tmp/sysinfo/board_name 2>/dev/null)" in
-		asus,rt-ac68u-v3|netgear,r7000) ;;
-		*) return 0 ;;
-	esac
-
+	[ "$(cat /tmp/sysinfo/board_name 2>/dev/null)" = "netgear,r7000" ] || return 0
 	( wait_for_radios && setup_wifi ) >/dev/null 2>&1 &
 }

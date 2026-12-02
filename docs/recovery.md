@@ -30,12 +30,12 @@ The CFE here is a TFTP client with `boot_wait=on`; it requests the file
    ```
 
 3. Power-cycle the router. CFE downloads and runs the initramfs in RAM.
-4. SSH in (default LAN `192.168.1.28`; generic initramfs may answer on
+4. SSH in (default LAN `192.168.1.1`; generic initramfs may answer on
    `192.168.1.1`), then flash from RAM:
 
    ```sh
-   scp openwrt-bcm53xx-generic-netgear_r7000-squashfs.chk root@192.168.1.28:/tmp/
-   ssh root@192.168.1.28
+   scp openwrt-bcm53xx-generic-netgear_r7000-squashfs.chk root@192.168.1.1:/tmp/
+   ssh root@192.168.1.1
    sysupgrade -n /tmp/openwrt-bcm53xx-generic-netgear_r7000-squashfs.chk
    ```
 

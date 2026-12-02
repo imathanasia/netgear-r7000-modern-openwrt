@@ -37,8 +37,8 @@ This build is the full recovery path:
   for AdGuard filters, logs and extra packages.
 - **b43-next** replaces `wl` entirely: both radios work on the open driver, no proprietary
   userspace.
-- **Radios off by default**, root password set, LAN on `192.168.1.28` — the box boots quiet and
-  secure instead of broadcasting a default SSID.
+- **Radios on by default**, root password set, LAN on `192.168.1.1` — the box boots as a working
+  router/AP with Wi-Fi on and a non-blank password.
 
 Back up `mtd0` (CFE) and `mtd1` (nvram) before your first flash; the TFTP initramfs and serial
 recovery steps are in [docs/recovery.md](docs/recovery.md).
@@ -53,13 +53,12 @@ recovery steps are in [docs/recovery.md](docs/recovery.md).
 - **Visibility** — nlbwmon per device, vnstat2 monthly totals.
 - **Peripherals** — USB 3.0 storage and tethering helpers are in the image.
 - **Guard rails** — banip blocklists, watchcat ping watchdog, Wi-Fi schedule, DDNS.
-- **Wi-Fi on demand** — `wifi-radio on|off|status`; at boot nothing is transmitted.
+- **Wi-Fi on by default** — `R7000-2G` and `R7000-5G` broadcast at boot; `wifi-radio off` silences them.
 - **A real project page** — *Services → ★ Router project*: radio state, hardware, service
   states, recovery steps, quick start and a Wi-Fi QR when a radio is on.
 - **Branding you can see** — version string, DTS model and a footer badge on every LuCI page.
 
-Not included (by design — licence/size): AdGuard Home and Tailscale binaries. Both have
-soft-float needs on this CPU and are installed by hand; see [docs/services.md](docs/services.md).
+AdGuard Home is included (soft-float build). Tailscale is opt-in: install a soft-float build under `/opt/tailscale` and gate it with `/etc/init.d/tailscale-hl`; see [docs/services.md](docs/services.md).
 
 ## Use cases
 
@@ -89,17 +88,19 @@ Read from `ubus`, `dmesg`, `/proc/mtd` and `iwinfo` on the running box.
 | Ethernet | 4 × GbE LAN + 1 × GbE WAN (BCM53010 switch in the SoC) |
 | USB | 1 × USB 3.0 (xHCI) + 1 × USB 2.0 |
 | Kernel | Linux 6.18.60, `b43-next` (no `wl`, no Broadcom userspace) |
-| Default LAN | `192.168.1.28/24`, DHCP server **off** |
-| Default login | `root` / `changeme` |
+| Default LAN | `192.168.1.1/24`, DHCP server **on** |
+| Default login | `root` / `r7000-admin` |
 
 > **Before you connect it to anything:** change the root password, change the Wi-Fi key in
 > `/etc/router-wifi.conf`, and set your own country. The image ships with a placeholder key and
-> the radios **off**.
+> the radios **on**.
 
 ## Install
 
-Get the images from the [v1.0.1 release](https://github.com/ImAthanasia/netgear-r7000-modern-openwrt/releases/tag/v1.0.1)
-(`…-squashfs.chk` to flash, `…-initramfs.trx` for CFE netboot) and verify them:
+Get the images from the
+**[v1.5 release](https://github.com/ImAthanasia/netgear-r7000-modern-openwrt/releases/tag/v1.5)**
+(`…-squashfs.chk` to flash, `…-initramfs.trx` for CFE netboot; also mirrored in
+[`release/`](release/)). Verify them:
 
 ```sh
 cd release && sha256sum -c SHA256SUMS

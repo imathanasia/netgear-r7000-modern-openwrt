@@ -134,9 +134,9 @@ return view.extend({
 		}
 
 		html.push('<div class="c"><h3>Quick start</h3>' +
-			'<p><b>1. Secure it</b> — <code>passwd</code> (ships <code>changeme</code>).<br>' +
-			'<b>2. Radios</b> — off by default; <code>wifi-radio on</code> when you want Wi-Fi.<br>' +
-			'<b>3. DNS</b> — dnsmasq on <code>:53</code>; installing AdGuard Home takes over DNS (<code>:53</code>, UI <code>:3000</code>) — set <code>dhcp.@dnsmasq[0].port=0</code> so dnsmasq releases :53; config <code>/opt/adguard/AdGuardHome.yaml</code>.<br>' +
+			'<p><b>1. Secure it</b> — <code>passwd</code> (ships <code>r7000-admin</code>).<br>' +
+			'<b>2. Radios</b> — on by default (<code>R7000-2G</code>/<code>R7000-5G</code>); <code>wifi-radio off</code> to silence them.<br>' +
+			'<b>3. DNS</b> — dnsmasq on <code>:53</code> forwards to AdGuard Home on <code>127.0.0.1#5353</code> (UI <code>:3000</code>).<br>' +
 			'<b>4. Disks</b> — plug a USB disk, then <i>Network Shares</i> (ksmbd) or aria2.</p></div>');
 		html.push('</div>');
 
@@ -168,7 +168,7 @@ return view.extend({
 			? ['https://github.com/ImAthanasia/netgear-r7000-modern-openwrt', 'netgear-r7000-modern-openwrt']
 			: ['https://github.com/ImAthanasia/rt-ac68u-v3-openwrt', 'rt-ac68u-v3-openwrt'];
 		html.push('<p class="f">Project and packaging by <b>ImAthanasia</b> · repo <a href="' + repo[0] + '" target="_blank" rel="noopener">' + repo[1] + '</a> ' +
-			'· radios are off unless you start them · built-in page served by LuCI (login required)</p>');
+			'· radios on by default · built-in page served by LuCI (login required)</p>');
 
 		var node = E('div', { 'class': 'rt' }, [
 			E('style', {}, CSS),

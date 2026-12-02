@@ -11,20 +11,44 @@ sudo apt install build-essential clang flex bison g++ gawk gcc-multilib \
   python3-setuptools rsync swig unzip zlib1g-dev file wget
 ```
 
-Run the build as a normal user. OpenWrt's `unpack.mk` can fail on ownership
-when run as root; the build tree used here carries a local
-`--no-same-owner` workaround, which is **not** shipped — build as non-root
-instead.
+Prefer building as a normal user. If building as root on this container, apply
+`patches/0001-unpack-no-same-owner.patch` to `include/unpack.mk` before
+`make defconfig` (or the build will fail on foreign-owned tarball entries with
+`Cannot change ownership ... Invalid argument`). The patch is checked into this
+project and must be applied idempotently by the build script.
 
 ## Base tree
 
 ```sh
-git clone https://git.openwrt.org/openwrt/openwrt.git
+git clone https://github.com/openwrt/openwrt.git
 cd openwrt
 git checkout 25058cf725f1994e5d5b4f012d321ecec5ef413d
 ./scripts/feeds update -a
 ./scripts/feeds install -a
 ```
+> Link check 2026-11-29: `git.openwrt.org/openwrt/openwrt.git` returned 404; the GitHub mirror returned 200. Use the GitHub URL above.
+
+That commit is on the `b43-ac-phy` branch:
+"mac80211: b43: add AC-PHY support from b43-ac-wip". Feeds are not pinned
+upstream; a much later snapshot may need small fixes.
+
+## ⚠️ Important warnings (read before building)
+
+1. **`patches/0001-mtd-bcm47xxpart-make-ML-writable.patch` is destructive.** It clears the
+   read-only mask on `board_data`, `POT` and `ML`. The first mtd write rewrites the
+   partition table and destroys the vendor magics/layout — stock firmware can no
+   longer be flashed back through the normal path without a full restore. Back up
+   `mtd0` (CFE) and `mtd1` (nvram) before the first flash, and only apply this with
+   explicit user approval.
+2. **The R7000 is not covered by upstream device PR #26719** (that is RT-AC68U /
+   RT-AC66U B1). R7000 support needs either its own device PR or inclusion via
+   #26718 scope lift. Do not assume upstream acceptance.
+3. **`b43-next` pin:** `package/b43-next/Makefile` pins source `ee7ed443` while the
+   openwrt/openwrt#26717 source is `625d906` (2026-11-20). Verify which commit you
+   want before building; the two may differ in AC-PHY fixes.
+4. Kernel 6.18 (build notes use 6.18.60). OpenWrt 25.12.6 stable shipped 6.18.55 —
+   verify `CONFIG_LINUX_6_18` before building.
+
 
 That commit is on the `b43-ac-phy` branch:
 "mac80211: b43: add AC-PHY support from b43-ac-wip". Feeds are not pinned

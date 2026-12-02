@@ -16,17 +16,16 @@ cp -a overlay/. /path/to/openwrt/files/
 | Path | Purpose |
 |---|---|
 | `etc/uci-defaults/89-uhttpd-luci` | LuCI on uhttpd, sane timeouts |
-| `90-rootpass.sh` | default root password `changeme` (change it) |
+| `90-rootpass.sh` | default root password `r7000-admin` (change it) |
 | `91-branding.sh` | per-board `DISTRIB_DESCRIPTION` |
 | `92-theme.sh` | default theme |
 | `93-irqbalance.sh` | IRQ affinity helper |
 | `94-legacy-aliases.sh` | old-name symlinks for the other board (no-op on R7000) |
 | `94-tether.sh` | USB tethering helpers |
-| `95-wifi-off.sh` | radios off on first boot |
+| `95-wifi.sh` | radios on by default from `/etc/router-wifi.conf` |
 | `96-tailscale-off.sh` | Tailscale off until a node key exists |
-| `97-adguard-off.sh` | AdGuard off until a binary exists in `/opt/adguard` |
-| `98-adguard-dns.sh` | move dnsmasq off `:53` when AdGuard is installed |
-| `98-ap-mode.sh` | LAN `192.168.1.28/24`, DHCP off, Wi-Fi seed file |
+| `97-adguard.sh` | AdGuard Home enabled with baked config on `127.0.0.1#5353` |
+| `98-ap-mode.sh` | LAN `192.168.1.1/24`, DHCP on, WAN DHCP, DNS via AdGuard, Wi-Fi seed file |
 | `99-homelab-enable.sh` | enable only the always-safe services |
 | `etc/init.d/router-wifi` | first-boot AP configuration from `/etc/router-wifi.conf` |
 | `etc/init.d/adguard-hl` | procd wrapper for `/opt/adguard/AdGuardHome` |

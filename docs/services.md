@@ -1,7 +1,6 @@
 # Services
 
-Everything in the image is stock OpenWrt; AdGuard Home and Tailscale are
-deliberately **not** baked in (size, licence, and their own release cadence).
+AdGuard Home is baked in and starts on first boot. Tailscale is opt-in: install a soft-float build under `/opt/tailscale` and enable `/etc/init.d/tailscale-hl`.
 
 ## Soft-float, always
 
@@ -27,7 +26,7 @@ uci set dhcp.@dnsmasq[0].port='0'
 uci commit dhcp
 /etc/init.d/dnsmasq restart
 
-# first run: setup wizard on http://192.168.1.28:3000
+# first run: setup wizard on http://192.168.1.1:3000
 /opt/adguard/AdGuardHome -c /opt/adguard/AdGuardHome.yaml --work-dir /opt/adguard
 ```
 

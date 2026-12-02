@@ -41,8 +41,7 @@ h2{font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.7px;
 <div class="note">
 <b>Wi-Fi</b> uses the out-of-tree <code>b43-next</code> AC-PHY driver. Settings live in
 <code>/etc/router-wifi.conf</code>; apply them with
-<code>/etc/init.d/router-wifi restart</code>. Radios stay off until
-<code>wifi-radio on</code>, so nothing is transmitted by default.<br><br>
+<code>/etc/init.d/router-wifi restart</code>. Radios are on by default; use <code>wifi-radio off</code> to make the box silent.<br><br>
 <b>Interrupt affinity</b> is set by <code>/etc/init.d/router-irq</code>: Ethernet and the 2.4 GHz
 radio on CPU1, the 5 GHz radio on CPU0. Without it both radios and Ethernet share CPU0 and the
 2.4 GHz receive ring can overflow under 5 GHz load.<br><br>
@@ -65,7 +64,7 @@ fetch('/cgi-bin/router-status',{cache:'no-store'}).then(function(r){return r.jso
     j.wifi.forEach(function(w){h+='<tr><td>'+esc(w.ifname||w.phy)+'</td><td>'+esc(w.band)+' GHz</td><td>'+esc(w.channel||'-')+'</td><td>'+esc(w.width||'-')+'</td><td>'+esc(w.mode==='Master'?'AP':(w.mode||'-'))+'</td><td>'+esc(w.txpower||'-')+'</td><td>'+esc(w.ssid||'-')+'</td></tr>'});
     h+='</table>';
   }else{
-    h+='<div>Radios are off.</div>';
+    h+='<div>No AP interfaces detected.</div>';
   }
   h+='<table><tr><th>interface</th><th>state</th><th>rx</th><th>tx</th></tr>';
   (j.ifs||[]).forEach(function(i){h+='<tr><td>'+esc(i.name)+'</td><td>'+esc(i.state)+'</td><td>'+fmt(i.rx)+'</td><td>'+fmt(i.tx)+'</td></tr>'});

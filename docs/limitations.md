@@ -36,9 +36,7 @@ and a snapshot build.
 
 ## Software choices
 
-- AdGuard Home and Tailscale are not in the image (licence, size, soft-float
-  release cadence). Install them yourself — see
-  [services.md](services.md).
+- AdGuard Home is baked in on port 5353. Tailscale is opt-in: install a soft-float build under `/opt/tailscale` — see [services.md](services.md).
 - No vendor UI, Netgear Genie, ReadySHARE or vendor cloud features.
 - The OpenWrt base is `SNAPSHOT` (`r0-25058cf`). `opkg` feeds move; keep a copy
   of the included `.manifest` if you need to reproduce the exact package set.

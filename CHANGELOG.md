@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.5 — 2026-12-02
+
+RT-AC3200-style v1.5 posture, built and release-tested offline.
+
+- Router mode by default: LAN `192.168.1.1/24`, DHCP on, WAN DHCP, DNS via AdGuard Home
+  (`127.0.0.1#5353`, fallback `9.9.9.9`), no LAN gateway/DNS.
+- Wi-Fi on by default: both BCM4360 AC-PHY radios through `kmod-b43-next`, `R7000-2G` ch1 HT20
+  and `R7000-5G` ch36 VHT80; `wifi-radio off` silences them.
+- Credentials: root `r7000-admin`, baked AdGuard admin hash; both changed by the operator after
+  flashing.
+- Project page: `/router.html` + `/cgi-bin/router-status` shows the live model, radios, interfaces,
+  storage and QR; LuCI *Services → ★ Router project* with the correct R7000 repo links.
+- Build fixes that make the image boot and work: bcm47xxpart ML-writable patch, `kmod-b43-next`
+  in the R7000 device packages, LuCI footer badge, ucode dispatcher, exec bits on all first-boot
+  and CGI scripts, soft-float AdGuard, single-pass `.chk` + initramfs build.
+- Docs/README/page refreshed to match the shipped defaults; README links the v1.5 release.
+
 ## 1.0.1 — 2026-11-16
 
 Router page and release refresh; same firmware base as 1.0.0.
